@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Akın Söğütlü</title>
+<style>
+:root{--accent:#7c9cff;--accent2:#5eead4;--bad:#ff6b81;--ok:#4ade80;--txt:#f4f7ff;--mut:#b6c0d8;--glass:rgba(13,19,33,.5);--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);background-size:300% 300%;animation:grad 24s ease infinite;overflow-x:hidden}
+@keyframes grad{50%{background-position:100% 50%}}
+#bg{position:fixed;inset:0;z-index:-1;background:#0b1220}
+#bg .layer{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 2.2s ease;transform:scale(1.05)}
+#bg .layer.show{opacity:1;animation:kb 40s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.15) translate(-1.5%,-1%)}}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15),rgba(0,0,0,.55))}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:420px;padding:30px 26px}
+.card.wide{max-width:560px}
+h1{margin:0 0 4px;font-size:26px}h2{margin:0 0 10px;font-size:20px}
+.muted{color:var(--mut);font-size:14px}
+.logo{font-size:44px;text-align:center;margin-bottom:6px}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+input,select{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.09);color:var(--txt);font-size:16px;outline:none;transition:.2s}
+input:focus,select:focus{border-color:var(--accent);background:rgba(255,255,255,.14)}
+select option{color:#111}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer;padding:8px}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.check{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:14px;color:var(--mut);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 16px;border-radius:14px;border:0;font-size:16px;font-weight:650;cursor:pointer;color:#06101f;background:linear-gradient(135deg,var(--accent),var(--accent2));transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.1);color:var(--txt);border:1px solid var(--line)}
+.btn.bad{background:linear-gradient(135deg,#ff6b81,#ff9a6b)}
+.btn.sm{width:auto;padding:9px 14px;font-size:14px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:10px}
+.link{background:none;border:0;color:var(--accent);cursor:pointer;font-size:14px;text-decoration:underline;padding:4px}
+.avatars{display:flex;flex-wrap:wrap;gap:8px}.avatars button{font-size:26px;width:46px;height:46px;border-radius:14px;border:2px solid transparent;background:rgba(255,255,255,.1);cursor:pointer}
+.avatars button.on{border-color:var(--accent);background:rgba(124,156,255,.25)}
+.meter{height:5px;border-radius:5px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;width:0;transition:.3s}
+/* home */
+.home{max-width:1000px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;margin-bottom:22px}
+.who{display:flex;align-items:center;gap:12px}.ava{font-size:30px;width:48px;height:48px;border-radius:16px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.hero{text-align:center;margin:26px 0 30px;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.clock{font-size:clamp(54px,12vw,104px);font-weight:200;letter-spacing:-2px;line-height:1}
+.hello{font-size:clamp(18px,3.5vw,26px);margin-top:8px}.date{color:var(--mut);margin-top:4px}
+.chip{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid var(--line);margin-top:14px;font-size:14px;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.tile{padding:22px;cursor:pointer;transition:.2s;text-align:left;color:var(--txt);font:inherit}
+.tile:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.4)}
+.tile .ic{font-size:38px}.tile b{display:block;font-size:19px;margin-top:10px}.tile span{color:var(--mut);font-size:13px}
+.tile.big{grid-column:span 2;background:linear-gradient(135deg,rgba(124,156,255,.35),rgba(94,234,212,.25))}
+@media(max-width:520px){.tile.big{grid-column:span 1}}
+/* modal / toast */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:50;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.modal{width:100%;max-width:460px;padding:24px;max-height:90vh;overflow:auto;background:rgba(13,19,33,.88)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(30px);background:rgba(10,14,25,.92);border:1px solid var(--line);padding:12px 18px;border-radius:14px;opacity:0;transition:.3s;z-index:99;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.member{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.member:last-child{border:0}.member .ava{width:40px;height:40px;font-size:22px;flex:none}.member div{flex:1}
+.badge{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(124,156,255,.3);margin-left:6px}
+/* cast */
+.qrbox{background:#fff;padding:14px;border-radius:18px;display:inline-block;margin:16px 0}.qrbox img,.qrbox canvas{display:block}
+.pin{font-size:34px;letter-spacing:8px;font-weight:700;text-align:center;padding:12px;border-radius:16px;background:rgba(255,255,255,.1);margin:12px 0}
+.infobox{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.1);margin:12px 0;line-height:1.7}
+.stage{position:fixed;inset:0;background:#000;display:none;z-index:40}.stage.live{display:block}
+.stage video{width:100%;height:100%;object-fit:contain;background:#000}
+.stage .bar{position:absolute;top:0;left:0;right:0;padding:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(rgba(0,0,0,.7),transparent);transition:opacity .4s}
+.stage.idle .bar{opacity:0}.stage.idle{cursor:none}
+.stage iframe{display:none;width:100%;height:100%;border:0;background:#000}
+.stage.embed iframe{display:block}.stage.embed video{display:none}
+.stage.embed .bar{opacity:0;height:64px}.stage.embed:not(.idle) .bar,.stage.embed .bar:hover{opacity:1}.stage.embed.idle{cursor:auto}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:8px;box-shadow:0 0 12px var(--ok);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+/* tv */
+.tv{display:grid;grid-template-columns:1fr 360px;gap:16px;max-width:1500px;margin:0 auto;padding:16px;height:100vh}
+.tv .left{display:flex;flex-direction:column;gap:12px;min-width:0}
+.player{position:relative;background:#000;border-radius:20px;overflow:hidden;aspect-ratio:16/9;width:100%;max-height:calc(100vh - 150px);margin:0 auto}
+.player video{width:100%;height:100%;background:#000}
+.player .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:rgba(0,0,0,.6);font-size:16px}
+.nowbar{display:flex;align-items:center;gap:12px;padding:12px 16px}.nowbar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list{display:flex;flex-direction:column;min-height:0;padding:14px}
+.list .items{overflow:auto;flex:1;margin-top:10px;border-radius:12px}
+.ch{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;cursor:pointer}.ch:hover{background:rgba(255,255,255,.1)}.ch.on{background:rgba(124,156,255,.3)}
+.ch img{width:34px;height:34px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,.1)}.ch .lg{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.ch span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.ch button{background:none;border:0;font-size:18px;cursor:pointer;color:#ffd166}
+@media(max-width:900px){.tv{grid-template-columns:1fr;height:auto}.list{height:60vh}}
+</style>
+</head>
+<body>
+<div id="bg"><div class="layer"></div><div class="layer"></div></div>
+<div id="app"></div>
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<script>
+/* =====================  AYARLAR  ===================== */
+const CONFIG = {
+  // Arka plan manzaraları (Picsum fotoğraf ID'leri). Beğenmediğini silip yenisini ekleyebilirsin.
+  bgIds: [1015,1016,1018,1036,1039,1043,1044,1047,1053,1067,1074,1076,1079,10,11,15,28,29,37,42,57,62,70,103,110,116,118,128,142,152],
+  bgInterval: 45000,
+  defaultPlaylist: 'https://iptv-org.github.io/iptv/countries/tr.m3u',
+  weather: { lat: 41.01, lon: 28.98, city: 'İstanbul' }
+};
+const PLAYLISTS = {
+  tr: ['🇹🇷 Türkiye', 'https://iptv-org.github.io/iptv/countries/tr.m3u'],
+  news: ['📰 Haber', 'https://iptv-org.github.io/iptv/categories/news.m3u'],
+  sports: ['⚽ Spor', 'https://iptv-org.github.io/iptv/categories/sports.m3u'],
+  kids: ['🧸 Çocuk', 'https://iptv-org.github.io/iptv/categories/kids.m3u'],
+  movies: ['🎬 Film', 'https://iptv-org.github.io/iptv/categories/movies.m3u'],
+  music: ['🎵 Müzik', 'https://iptv-org.github.io/iptv/categories/music.m3u'],
+  doc: ['🌍 Belgesel', 'https://iptv-org.github.io/iptv/categories/documentary.m3u'],
+  custom: ['📂 Kendi listem', '']
+};
+
+/* =====================  YARDIMCILAR  ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const store = {
+  get(k, d = null) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat()) { if (k == null || k === false) continue; e.append(k.nodeType ? k : document.createTextNode(k)); }
+  return e;
+}
+const app = $('#app');
+const mount = (...n) => app.replaceChildren(...n);
+let teardown = [];
+const onLeave = fn => teardown.push(fn);
+function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), ms); }
+function modal(title, ...content) {
+  const ov = h('div', { class: 'ov', onclick: e => { if (e.target === ov) close(); } });
+  const close = () => ov.remove();
+  ov.append(h('div', { class: 'glass modal' }, h('h2', {}, title), ...content));
+  document.body.append(ov);
+  return { close, ov };
+}
+const go = p => { location.hash = '#' + p; };
+const pad = n => String(n).padStart(2, '0');
+
+/* =====================  CİHAZ BİLGİSİ  ===================== */
+function detectDevice() {
+  const ua = navigator.userAgent; let os = 'Bilinmeyen cihaz', model = '';
+  if (/iPhone/.test(ua)) os = 'iPhone';
+  else if (/iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) os = 'iPad';
+  else if (/Android/.test(ua)) { os = 'Android'; const m = ua.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build|[;)])/); if (m && m[1]) model = m[1].trim(); }
+  else if (/Windows/.test(ua)) os = 'Windows PC';
+  else if (/CrOS/.test(ua)) os = 'Chromebook';
+  else if (/Mac OS X/.test(ua)) os = 'Mac';
+  else if (/Linux/.test(ua)) os = 'Linux';
+  let browser = 'Tarayıcı';
+  if (/Edg\//.test(ua)) browser = 'Edge';
+  else if (/OPR\/|Opera/.test(ua)) browser = 'Opera';
+  else if (/SamsungBrowser/.test(ua)) browser = 'Samsung Internet';
+  else if (/Firefox|FxiOS/.test(ua)) browser = 'Firefox';
+  else if (/CriOS|Chrome/.test(ua)) browser = 'Chrome';
+  else if (/Safari/.test(ua)) browser = 'Safari';
+  return { os, model, browser, name: model || os };
+}
+const getDevName = () => store.get('fp_devname') || detectDevice().name;
+
+/* =====================  ARKA PLAN (otomatik manzara)  ===================== */
+const bg = { i: Math.floor(Math.random() * CONFIG.bgIds.length), front: 0, tries: 0 };
+function showBg(url) {
+  const L = [...document.querySelectorAll('#bg .layer')];
+  const next = L[bg.front ^ 1], cur = L[bg.front];
+  next.style.backgroundImage = `url(${url})`; next.classList.add('show'); cur.classList.remove('show'); bg.front ^= 1;
+}
+function nextBg() {
+  bg.i = (bg.i + 1) % CONFIG.bgIds.length;
+  const url = `https://picsum.photos/id/${CONFIG.bgIds[bg.i]}/1920/1080`;
+  const img = new Image();
+  img.onload = () => { bg.tries = 0; showBg(url); };
+  img.onerror = () => { if (++bg.tries < CONFIG.bgIds.length) nextBg(); };
+  img.src = url;
+}
+nextBg(); setInterval(nextBg, CONFIG.bgInterval);
+
+/* =====================  HESAP SİSTEMİ  ===================== */
+const USERS = 'fp_users', SESSION = 'fp_session';
+const users = () => store.get(USERS, []);
+const enc = s => new TextEncoder().encode(s);
+async function hash(pw, salt) {
+  if (!crypto.subtle) throw new Error('Güvenli bağlantı (https) gerekli');
+  const k = await crypto.subtle.importKey('raw', enc(pw), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc(salt), iterations: 120000, hash: 'SHA-256' }, k, 256);
+  return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+const rndSalt = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+function getUser() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(SESSION) || sessionStorage.getItem(SESSION) || 'null'); } catch {}
+  return s ? users().find(x => x.username === s.u) || null : null;
+}
+function setSession(u, remember) {
+  clearSession();
+  const v = JSON.stringify({ u: u.username, t: Date.now() });
+  try { (remember ? localStorage : sessionStorage).setItem(SESSION, v); } catch {}
+  store.set('fp_lastuser', u.username);
+}
+function clearSession() { try { localStorage.removeItem(SESSION); sessionStorage.removeItem(SESSION); } catch {} }
+function strength(p) { let s = 0; if (p.length >= 6) s++; if (p.length >= 10) s++; if (/[A-Z]/.test(p) && /[a-z]/.test(p)) s++; if (/\d/.test(p)) s++; if (/[^A-Za-z0-9]/.test(p)) s++; return s; }
+
+function pwField(id, ph) {
+  const i = h('input', { id, type: 'password', placeholder: ph, autocomplete: id === 'pw' ? 'current-password' : 'new-password' });
+  const b = h('button', { type: 'button', title: 'Göster/Gizle', onclick: () => { i.type = i.type === 'password' ? 'text' : 'password'; b.textContent = i.type === 'password' ? '👁️' : '🙈'; } }, '👁️');
+  return { input: i, el: h('div', { class: 'pw' }, i, b) };
+}
+
+/* ---------- Giriş ---------- */
+function viewLogin() {
+  const uname = h('input', { id: 'un', placeholder: 'Kullanıcı adı', autocomplete: 'username', autocapitalize: 'none', value: store.get('fp_lastuser') || '' });
+  const pw = pwField('pw', 'Şifre');
+  const rem = h('input', { type: 'checkbox', checked: true });
+  const err = h('div', { class: 'err' });
+  async function doLogin() {
+    err.textContent = '';
+    const lock = store.get('fp_lock', { n: 0, until: 0 });
+    if (Date.now() < lock.until) { err.textContent = `Çok fazla deneme. ${Math.ceil((lock.until - Date.now()) / 1000)} sn bekle.`; return; }
+    try {
+      const u = users().find(x => x.username === uname.value.trim().toLowerCase());
+      const ok = u && (await hash(pw.input.value, u.salt)) === u.hash;
+      if (!ok) { lock.n++; if (lock.n >= 5) { lock.until = Date.now() + 30000; lock.n = 0; } store.set('fp_lock', lock); err.textContent = 'Kullanıcı adı veya şifre yanlış'; return; }
+      store.del('fp_lock'); setSession(u, rem.checked); route();
+    } catch (e) { err.textContent = e.message; }
+  }
+  [uname, pw.input].forEach(i => i.addEventListener('keydown', e => e.key === 'Enter' && doLogin()));
+  mount(h('div', { class: 'center' }, h('div', { class: 'glass card' },
+    h('div', { class: 'logo' }, '🏡'), h('h1', { style: 'text-align:center' }, 'Aile Portalı'),
+    h('p', { class: 'muted', style: 'text-align:center;margin:0 0 6px' }, 'Hoş geldin! Giriş yap veya hesap oluştur.'),
+    h('label', {}, 'Kullanıcı adı'), uname, h('label', {}, 'Şifre'), pw.el,
+    h('label', { class: 'check' }, rem, 'Beni hatırla (bu cihazda açık kalsın)'),
+    err,
+    h('div', { class: 'stack' },
+      h('button', { class: 'btn', onclick: doLogin }, '🔐 Giriş Yap'),
+      h('button', { class: 'btn ghost', onclick: () => go('/register') }, '✨ Hesap Oluştur'),
+      h('button', { class: 'btn ghost', onclick: () => go('/cast') }, '📱 QR ile TV Modu'))
+  )));
+  if (uname.value) pw.input.focus(); else uname.focus();
+}
+
+/* ---------- Hesap oluştur ---------- */
+function viewRegister() {
+  const AV = ['👨', '👩', '👦', '👧', '👴', '👵', '🧑', '🐱', '🐶', '🦊', '🐼', '🦁'];
+  let av = AV[0];
+  const dn = h('input', { placeholder: 'Adın (görünen isim)', maxlength: 20 });
+  const un = h('input', { placeholder: 'kullanıcı adı (küçük harf)', autocapitalize: 'none', maxlength: 20 });
+  const p1 = pwField('pw1', 'Şifre (en az 6 karakter)'), p2 = pwField('pw2', 'Şifre tekrar');
+  const bar = h('i'), err = h('div', { class: 'err' });
+  const avBox = h('div', { class: 'avatars' }, AV.map(a => h('button', { type: 'button', class: a === av ? 'on' : '', onclick: e => { av = a; [...avBox.children].forEach(c => c.classList.remove('on')); e.currentTarget.classList.add('on'); } }, a)));
+  p1.input.addEventListener('input', () => { const s = strength(p1.input.value); bar.style.width = s * 20 + '%'; bar.style.background = s < 2 ? 'var(--bad)' : s < 4 ? '#ffd166' : 'var(--ok)'; });
+  async function reg() {
+    err.textContent = '';
+    const name = dn.value.trim(), u = un.value.trim().toLowerCase();
+    if (name.length < 2) return err.textContent = 'İsim en az 2 karakter olmalı';
+    if (!/^[a-z0-9_.]{3,20}$/.test(u)) return err.textContent = 'Kullanıcı adı: 3-20 karakter, harf/rakam/_/. (Türkçe karakter yok)';
+    if (p1.input.value.length < 6) return err.textContent = 'Şifre en az 6 karakter olmalı';
+    if (p1.input.value !== p2.input.value) return err.textContent = 'Şifreler aynı değil';
+    const list = users();
+    if (list.some(x => x.username === u)) return err.textContent = 'Bu kullanıcı adı alınmış';
+    try {
+      const salt = rndSalt();
+      const user = { username: u, display: name, avatar: av, salt, hash: await hash(p1.input.value, salt), created: Date.now(), role: list.length ? 'member' : 'admin' };
+      list.push(user); store.set(USERS, list); setSession(user, true); toast('Hesap oluşturuldu 🎉'); go('/');
+    } catch (e) { err.textContent = e.message; }
+  }
+  mount(h('div', { class: 'center' }, h('div', { class: 'glass card' },
+    h('h1', {}, '✨ Hesap Oluştur'), h('p', { class: 'muted', style: 'margin:0' }, 'Bu cihazda yeni bir aile hesabı aç.'),
+    h('label', {}, 'Avatar'), avBox, h('label', {}, 'Görünen isim'), dn, h('label', {}, 'Kullanıcı adı'), un,
+    h('label', {}, 'Şifre'), p1.el, h('div', { class: 'meter' }, bar), h('label', {}, 'Şifre tekrar'), p2.el, err,
+    h('div', { class: 'stack' }, h('button', { class: 'btn', onclick: reg }, '✅ Hesabı Oluştur'), h('button', { class: 'btn ghost', onclick: () => go('/') }, '← Girişe dön'))
+  )));
+  dn.focus();
+}
+
+/* =====================  ANA SAYFA  ===================== */
+const WCODE = c => c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 57 ? '🌦️' : c <= 67 ? '🌧️' : c <= 77 ? '❄️' : c <= 82 ? '🌧️' : c <= 86 ? '🌨️' : '⛈️';
+function viewHome(user) {
+  const clock = h('div', { class: 'clock' }), date = h('div', { class: 'date' }), hello = h('div', { class: 'hello' });
+  const wx = h('div', { class: 'chip', title: 'Konumuma göre güncelle' }, '🌡️ Hava yükleniyor…');
+  function tick() {
+    const d = new Date(), hr = d.getHours();
+    clock.textContent = `${pad(hr)}:${pad(d.getMinutes())}`;
+    date.textContent = d.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    hello.textContent = `${hr < 6 ? 'İyi geceler' : hr < 12 ? 'Günaydın' : hr < 18 ? 'İyi günler' : 'İyi akşamlar'} ${user.display} ${user.avatar}`;
+  }
+  tick(); const iv = setInterval(tick, 1000); onLeave(() => clearInterval(iv));
+  async function weather(lat, lon, city) {
+    try {
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=auto`);
+      const j = await r.json(); wx.textContent = `${WCODE(j.current.weather_code)} ${Math.round(j.current.temperature_2m)}°C · ${city}`;
+    } catch { wx.textContent = '🌡️ Hava bilgisi alınamadı'; }
+  }
+  const W = store.get('fp_wx') || CONFIG.weather; weather(W.lat, W.lon, W.city);
+  wx.onclick = () => navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => { const w = { lat: p.coords.latitude, lon: p.coords.longitude, city: 'Konumum' }; store.set('fp_wx', w); weather(w.lat, w.lon, w.city); }, () => toast('Konum izni verilmedi')) : 0;
+
+  const tile = (ic, t, s, fn, cls = '') => h('button', { class: 'glass tile ' + cls, onclick: fn }, h('div', { class: 'ic' }, ic), h('b', {}, t), h('span', {}, s));
+  mount(h('div', { class: 'home' },
+    h('div', { class: 'glass top' },
+      h('div', { class: 'who' }, h('div', { class: 'ava' }, user.avatar), h('div', {}, h('b', {}, user.display), h('div', { class: 'muted' }, '@' + user.username + (user.role === 'admin' ? ' · yönetici' : '')))),
+      h('button', { class: 'btn ghost sm', onclick: () => { clearSession(); route(); } }, 'Çıkış ⎋')),
+    h('div', { class: 'hero' }, clock, hello, date, wx),
+    h('div', { class: 'tiles' },
+      tile('📺', 'IPTV İzle', 'Canlı TV kanalları, favoriler, PiP', () => go('/tv'), 'big'),
+      tile('🖥️', 'TV Modu (QR)', 'QR göster, telefon bağlansın, film bu ekranda oynasın', () => go('/cast')),
+      tile('📤', 'Film Gönder', 'Telefondan film seç, TV\'de oynat (kod ile bağlan)', () => go('/send')),
+      tile('🏠', 'Aile Üyeleri', 'Bu cihazdaki hesaplar', () => familyModal(user)),
+      tile('🖼️', 'Arka Planı Değiştir', 'Sıradaki manzara', () => nextBg()),
+      tile('⚙️', 'Ayarlar', 'Cihaz adı, şifre', () => settingsModal(user)))
+  ));
+}
+function familyModal(me) {
+  const m = modal('🏠 Aile Üyeleri');
+  const render = () => {
+    [...m.ov.querySelectorAll('.member')].forEach(e => e.remove());
+    users().forEach(u => m.ov.querySelector('.modal').append(h('div', { class: 'member' },
+      h('div', { class: 'ava' }, u.avatar),
+      h('div', {}, h('b', {}, u.display), u.role === 'admin' ? h('span', { class: 'badge' }, 'yönetici') : null, h('div', { class: 'muted' }, '@' + u.username)),
+      me.role === 'admin' && u.username !== me.username ? h('button', { class: 'btn bad sm', onclick: () => { if (confirm(u.display + ' silinsin mi?')) { store.set(USERS, users().filter(x => x.username !== u.username)); render(); } } }, 'Sil') : null)));
+  };
+  render(); m.ov.querySelector('.modal').append(h('div', { class: 'stack' }, h('button', { class: 'btn ghost', onclick: m.close }, 'Kapat')));
+}
+function settingsModal(user) {
+  const dev = h('input', { value: getDevName(), maxlength: 24 });
+  const old = h('input', { type: 'password', placeholder: 'Eski şifre' }), nw = h('input', { type: 'password', placeholder: 'Yeni şifre (en az 6)' }), err = h('div', { class: 'err' });
+  const m = modal('⚙️ Ayarlar',
+    h('label', {}, 'Bu cihazın adı (ekran yansıtmada görünür)'), dev,
+    h('label', {}, 'Şifre değiştir'), old, h('div', { style: 'height:8px' }), nw, err,
+    h('div', { class: 'stack' },
+      h('button', { class: 'btn', onclick: async () => {
+        store.set('fp_devname', dev.value.trim() || detectDevice().name);
+        if (old.value || nw.value) {
+          try {
+            if (nw.value.length < 6) return err.textContent = 'Yeni şifre en az 6 karakter';
+            if (await hash(old.value, user.salt) !== user.hash) return err.textContent = 'Eski şifre yanlış';
+            const list = users(), u = list.find(x => x.username === user.username);
+            u.salt = rndSalt(); u.hash = await hash(nw.value, u.salt); store.set(USERS, list);
+          } catch (e) { return err.textContent = e.message; }
+        }
+        toast('Kaydedildi ✅'); m.close();
+      } }, 'Kaydet'),
+      h('button', { class: 'btn ghost', onclick: m.close }, 'Vazgeç')));
+}
+
+/* =====================  EKRAN YANSITMA: ALICI (QR gösteren)  ===================== */
+function viewCast() {
+  if (typeof Peer === 'undefined') return mount(h('div', { class: 'center' }, h('div', { class: 'glass card' }, h('h2', {}, 'Bağlantı kütüphanesi yüklenemedi'), h('p', { class: 'muted' }, 'İnternetini kontrol edip sayfayı yenile.'), h('button', { class: 'btn', onclick: () => go('/') }, 'Geri'))));
+  const id = 'fp-' + Math.random().toString(36).slice(2, 10);
+  const approved = new Set(), conns = new Map();
+  let peer, call = null, wake = null, activeInfo = null, idleT, hlsR = null, stT = null;
+  const qr = h('div', { class: 'qrbox' }), status = h('p', { class: 'muted' }, 'Bağlanıyor…');
+  const video = h('video', { autoplay: true, playsinline: true });
+  const frame = h('iframe', { allow: 'autoplay; fullscreen; encrypted-media; picture-in-picture', allowfullscreen: true, referrerpolicy: 'no-referrer', sandbox: 'allow-scripts allow-same-origin allow-forms allow-presentation' });
+  const chip = h('span', {});
+  const stage = h('div', { class: 'stage' }, video, frame,
+    h('div', { class: 'bar' }, h('div', {}, h('span', { class: 'dot' }), chip),
+      h('div', { class: 'row', style: 'gap:8px' },
+        h('button', { class: 'btn ghost sm', onclick: () => document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.() }, '⛶ Tam ekran'),
+        h('button', { class: 'btn bad sm', onclick: stopStream }, '✖ Kes'))));
+  const wakeUp = () => { stage.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => stage.classList.add('idle'), 3000); };
+  ['mousemove', 'touchstart', 'click'].forEach(ev => stage.addEventListener(ev, wakeUp));
+  async function keepAwake() { try { wake = await navigator.wakeLock?.request('screen'); } catch {} }
+  function clearPlayer() { clearInterval(stT); if (hlsR) { hlsR.destroy(); hlsR = null; } try { video.pause(); } catch {} video.removeAttribute('src'); video.srcObject = null; frame.removeAttribute('src'); stage.classList.remove('embed'); }
+  // Web sayfası / YouTube / Vimeo gibi oynatıcıları bu ekranda tam ekran çerçevede aç
+  function playEmbed(d) {
+    const u = String(d.url || '');
+    if (!/^https:\/\//i.test(u)) return;
+    clearPlayer(); frame.src = u; stage.classList.add('live', 'embed');
+    chip.textContent = '🌐 ' + String(d.title || 'Sayfa').slice(0, 60); keepAwake(); wakeUp();
+  }
+  function showStream(s, info) { clearPlayer(); video.srcObject = s; video.play().catch(() => {}); stage.classList.add('live'); chip.textContent = `${info.name} · ${info.os} · ${info.browser}`; keepAwake(); wakeUp(); }
+  function hideStream() { clearPlayer(); stage.classList.remove('live'); try { wake?.release(); } catch {} if (document.fullscreenElement) document.exitFullscreen(); }
+  // Telefondan gelen film linkini doğrudan bu ekranda oynat (sadece film, telefon sadece kumanda)
+  function playUrl(d, peerId) {
+    const u = String(d.url || '');
+    if (!/^https?:\/\//i.test(u)) return;
+    clearPlayer();
+    const send = m => { try { conns.get(peerId)?.send(m); } catch {} };
+    const direct = /\.(mp4|webm|mkv|mov|m4v)(\?|$)/i.test(u);
+    if (!direct && window.Hls && Hls.isSupported()) {
+      hlsR = new Hls(); hlsR.loadSource(u); hlsR.attachMedia(video);
+      hlsR.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+      hlsR.on(Hls.Events.ERROR, (_, e) => { if (e.fatal) send({ t: 'err', m: 'Film açılamadı (link bozuk, kilitli ya da http olabilir)' }); });
+    } else { video.src = u; video.play().catch(() => {}); }
+    stage.classList.add('live'); chip.textContent = '🎬 ' + String(d.title || 'Film').slice(0, 60); keepAwake(); wakeUp();
+    stT = setInterval(() => send({ t: 'state', p: !video.paused, c: video.currentTime || 0, d: isFinite(video.duration) ? video.duration : 0, v: video.volume }), 1000);
+  }
+  video.addEventListener('error', () => { if (video.getAttribute('src') && activeInfo) { try { conns.get(activeInfo.peer)?.send({ t: 'err', m: 'Film açılamadı (link bozuk, kilitli ya da http olabilir)' }); } catch {} } });
+  function stopStream() { try { call?.close(); } catch {} if (activeInfo) conns.get(activeInfo.peer)?.send({ t: 'stop' }); hideStream(); activeInfo = null; toast('Yansıtma durduruldu'); }
+
+  function ask(conn, d) {
+    const m = modal('🔔 Bağlantı isteği',
+      h('p', { class: 'muted', style: 'margin:0' }, 'Bu cihaz ekranını sana yansıtmak istiyor. Sen misin?'),
+      h('div', { class: 'infobox' }, h('div', {}, '📱 Cihaz: ', h('b', {}, d.name)), h('div', {}, '💻 Sistem: ', h('b', {}, d.os)), h('div', {}, '🌐 Tarayıcı: ', h('b', {}, d.browser))),
+      h('div', { class: 'muted' }, 'Karşı cihazda şu kod yazıyorsa onayla:'), h('div', { class: 'pin' }, d.pin),
+      h('div', { class: 'row', style: 'margin-top:14px' },
+        h('button', { class: 'btn bad', onclick: () => { conn.send({ t: 'rejected' }); m.close(); } }, 'Reddet'),
+        h('button', { class: 'btn', onclick: () => { approved.add(conn.peer); activeInfo = { ...d, peer: conn.peer }; conn.send({ t: 'approved' }); m.close(); } }, 'Evet, benim ✅')));
+  }
+  function start() {
+    peer = new Peer(id);
+    peer.on('open', () => {
+      qr.replaceChildren();
+      const url = location.origin + location.pathname + '#/send?id=' + id;
+      new QRCode(qr, { text: url, width: 230, height: 230, correctLevel: QRCode.CorrectLevel.M });
+      status.textContent = 'Telefonunun kamerasıyla QR kodu okut.';
+    });
+    peer.on('connection', conn => {
+      conns.set(conn.peer, conn);
+      conn.on('data', d => {
+        if (d?.t === 'hello') ask(conn, { name: String(d.name).slice(0, 30), os: String(d.os).slice(0, 30), browser: String(d.browser).slice(0, 30), pin: String(d.pin).slice(0, 4) });
+        if (d?.t === 'bye') { hideStream(); toast('Karşı cihaz yansıtmayı bitirdi'); }
+        if (!approved.has(conn.peer)) return;
+        if (d?.t === 'play') playUrl(d, conn.peer);
+        if (d?.t === 'embed') playEmbed(d);
+        if (d?.t === 'ctl') {
+          if (d.a === 'pause') video.pause();
+          else if (d.a === 'play') video.play().catch(() => {});
+          else if (d.a === 'skip') video.currentTime = Math.max(0, video.currentTime + (+d.v || 0));
+          else if (d.a === 'seek') video.currentTime = Math.max(0, +d.v || 0);
+          else if (d.a === 'vol') video.volume = Math.min(1, Math.max(0, +d.v || 0));
+        }
+      });
+      conn.on('close', () => { if (activeInfo?.peer === conn.peer) hideStream(); approved.delete(conn.peer); conns.delete(conn.peer); });
+    });
+    peer.on('call', c => {
+      if (!approved.has(c.peer)) { c.close(); return; }
+      call = c; c.answer();
+      c.on('stream', s => showStream(s, activeInfo || { name: 'Cihaz', os: '', browser: '' }));
+      c.on('close', hideStream);
+    });
+    peer.on('disconnected', () => { try { peer.reconnect(); } catch {} });
+    peer.on('error', e => { status.textContent = 'Bağlantı hatası: ' + e.type; });
+  }
+  start();
+  onLeave(() => { try { peer?.destroy(); } catch {} hideStream(); stage.remove(); });
+  document.body.append(stage);
+  const user = getUser();
+  mount(h('div', { class: 'center' }, h('div', { class: 'glass card wide', style: 'text-align:center' },
+    h('div', { class: 'logo' }, '🖥️'), h('h1', {}, 'TV Modu'),
+    h('p', { class: 'muted', style: 'margin:0' }, 'Bu ekran TV olacak. QR kodu telefonla okut, cihazını onayla, telefondan film seç, burada oynasın.'),
+    qr, status,
+    h('div', { class: 'infobox', style: 'text-align:left' }, h('div', {}, '1️⃣ Telefonla QR kodu okut'), h('div', {}, '2️⃣ Cihaz adı ve tarayıcı bilgisini görüp onayla'), h('div', {}, '3️⃣ Telefonda "Film Seç" de, sadece film bu ekrana gelsin 🎬')),
+    h('div', { class: 'muted' }, 'Kod: ', h('b', {}, id)),
+    h('div', { class: 'stack' }, h('button', { class: 'btn ghost', onclick: () => go('/') }, user ? '← Ana sayfa' : '← Girişe dön'))
+  )));
+}
+
+/* =====================  EKRAN YANSITMA: GÖNDEREN (QR'ı okutan)  ===================== */
+function viewSend(codeFromUrl) {
+  const info = detectDevice();
+  const box = h('div');
+  const nameIn = h('input', { value: getDevName(), maxlength: 24 });
+  const pin = String(Math.floor(1000 + Math.random() * 9000));
+  let peer, conn, call, stream, timer, rid = codeFromUrl || '';
+  const canScreen = !!navigator.mediaDevices?.getDisplayMedia;
+  const set = (...n) => box.replaceChildren(...n);
+  const back = h('button', { class: 'btn ghost', onclick: () => go('/') }, '← Ana sayfa');
+
+  function cleanup() { clearTimeout(timer); try { stream?.getTracks().forEach(t => t.stop()); } catch {} try { call?.close(); } catch {} try { peer?.destroy(); } catch {} }
+  onLeave(cleanup);
+  function fail(msg) { cleanup(); set(h('div', { class: 'err' }, msg), h('div', { class: 'stack' }, h('button', { class: 'btn', onclick: () => viewSend(rid) }, '🔄 Tekrar dene'), back)); }
+
+  function confirmStep() {
+    const code = h('input', { placeholder: 'QR altındaki kod (fp-xxxxxxxx)', value: rid, autocapitalize: 'none' });
+    set(
+      h('p', { class: 'muted', style: 'margin:0' }, 'Bu bilgiler karşı ekranda görünecek. Sen misin?'),
+      h('div', { class: 'infobox' }, h('div', {}, '📱 Cihaz: ', h('b', {}, info.name)), h('div', {}, '💻 Sistem: ', h('b', {}, info.os)), h('div', {}, '🌐 Tarayıcı: ', h('b', {}, info.browser))),
+      h('label', {}, 'Cihaz adını değiştir'), nameIn,
+      rid ? null : [h('label', {}, 'Alıcı kodu'), code],
+      h('div', { class: 'stack' }, h('button', { class: 'btn', onclick: () => { rid = rid || code.value.trim(); if (!rid) return toast('Kod gerekli'); store.set('fp_devname', nameIn.value.trim() || info.name); connect(); } }, '✅ Evet, benim — Bağlan'), back));
+  }
+  function connect() {
+    if (typeof Peer === 'undefined') return fail('Bağlantı kütüphanesi yüklenemedi, sayfayı yenile.');
+    set(h('p', {}, '🔌 Alıcıya bağlanılıyor…'));
+    timer = setTimeout(() => fail('Alıcıya ulaşılamadı. QR eskimiş olabilir; alıcı ekranda yeni kod göster.'), 20000);
+    peer = new Peer();
+    peer.on('error', e => fail(e.type === 'peer-unavailable' ? 'Alıcı bulunamadı. Kod yanlış ya da alıcı ekran kapalı.' : 'Bağlantı hatası: ' + e.type));
+    peer.on('open', () => {
+      conn = peer.connect(rid, { reliable: true });
+      conn.on('open', () => { clearTimeout(timer); conn.send({ t: 'hello', name: nameIn.value.trim() || info.name, os: info.os, browser: info.browser, pin }); waiting(); });
+      conn.on('data', d => {
+        if (d?.t === 'approved') ready();
+        else if (d?.t === 'rejected') fail('Alıcı bağlantıyı reddetti.');
+        else if (d?.t === 'stop') { endShare(false); }
+        else if (d?.t === 'state' || d?.t === 'err') { ui?.(d); }
+      });
+      conn.on('close', () => { if (box.dataset.live) stopAll(false); });
+    });
+  }
+  function waiting() { set(h('p', { class: 'muted', style: 'margin:0' }, '⏳ Alıcı ekranda onay bekleniyor…'), h('div', { class: 'muted' }, 'Alıcıda bu kod yazmalı:'), h('div', { class: 'pin' }, pin), h('div', { class: 'stack' }, back)); }
+  let mode = null, ui = null, localV = null, actx = null;
+  const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const m = Math.floor(s / 60); return pad(Math.floor(m / 60)) + ':' + pad(m % 60) + ':' + pad(s % 60); };
+  function ready() {
+    set(h('p', { style: 'margin:0' }, '✅ Onaylandı! TV\'ye ne gönderelim?'),
+      h('div', { class: 'stack' },
+        h('button', { class: 'btn', onclick: movies }, '🎬 Film Seç ve TV\'de Oynat'),
+        canScreen ? h('button', { class: 'btn ghost', onclick: () => share('screen') }, '🖥️ Tüm Ekranı Yansıt (bilgisayar)') : null,
+        h('button', { class: 'btn ghost', onclick: () => stopAll(true) }, 'Bağlantıyı Kes')));
+  }
+  // Film seçme ekranı: telefondaki dosya ya da link
+  function movies() {
+    const t = h('input', { placeholder: 'Film adı (isteğe bağlı)' }), u = h('input', { placeholder: 'Film linki (video, YouTube, Vimeo, sayfa…)', autocapitalize: 'none', inputmode: 'url' });
+    const kind = h('select', {}, h('option', { value: 'auto' }, 'Tür: otomatik algıla'), h('option', { value: 'video' }, 'Direkt video dosyası (.mp4/.m3u8)'), h('option', { value: 'page' }, 'Web sayfası / oynatıcı sayfası'));
+    const list = h('div');
+    const f = h('input', { type: 'file', accept: 'video/*', style: 'display:none' });
+    f.addEventListener('change', () => f.files[0] && sendFile(f.files[0]));
+    const valid = () => /^https?:\/\/\S+$/i.test(u.value.trim());
+    const draw = () => {
+      const L = store.get('fp_movies', []);
+      list.replaceChildren(...(L.length ? L.map((m, i) => h('div', { class: 'member' },
+        h('div', { class: 'ava' }, '🎬'), h('div', {}, h('b', {}, m.title)),
+        h('button', { class: 'btn sm', onclick: () => sendUrl(m.title, m.url, m.kind) }, '▶'),
+        h('button', { class: 'btn bad sm', onclick: () => { const X = store.get('fp_movies', []); X.splice(i, 1); store.set('fp_movies', X); draw(); } }, '✕'))) : [h('p', { class: 'muted' }, 'Kütüphane boş. Link ekleyince burada durur.')]));
+    };
+    draw();
+    set(h('b', {}, '🎬 Film seç'),
+      h('div', { class: 'stack', style: 'margin-top:10px' }, h('button', { class: 'btn', onclick: () => f.click() }, '📁 Telefondaki videoyu seç'), f),
+      h('label', {}, 'Ya da link yapıştır'), t, h('div', { style: 'height:8px' }), u, h('div', { style: 'height:8px' }), kind,
+      h('div', { class: 'row', style: 'margin-top:10px' },
+        h('button', { class: 'btn ghost sm', onclick: () => { if (!valid()) return toast('Geçerli bir link yaz'); const L = store.get('fp_movies', []); L.unshift({ title: t.value.trim() || decodeURIComponent(u.value.trim().split('?')[0].split('/').pop() || 'Film').slice(0, 40), url: u.value.trim(), kind: kind.value }); store.set('fp_movies', L); t.value = u.value = ''; draw(); } }, '➕ Kütüphaneye ekle'),
+        h('button', { class: 'btn sm', onclick: () => valid() ? sendUrl(t.value.trim() || 'Film', u.value.trim(), kind.value) : toast('Geçerli bir link yaz') }, '▶ TV\'de oynat')),
+      h('label', {}, 'Film kütüphanem (bu telefonda saklanır)'), list,
+      h('div', { class: 'stack' }, h('button', { class: 'btn ghost', onclick: ready }, '← Geri')));
+  }
+  // Link modu: TV filmi doğrudan internetten çeker, telefon sadece kumanda olur (en iyi kalite)
+  function classify(url) {
+    let m;
+    if ((m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/))) return { k: 'embed', url: 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1&rel=0' };
+    if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return { k: 'embed', url: 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1' };
+    if (/\.(mp4|webm|mkv|mov|m4v|m3u8)(\?|#|$)/i.test(url)) return { k: 'video', url };
+    return { k: 'embed', url };
+  }
+  // Sayfa modu: link TV'de tam ekran çerçevede açılır (sitenin kendi oynatıcısı). Kumandası TV'de.
+  function sendEmbed(title, url) {
+    if (!/^https:\/\//i.test(url)) return toast('Sayfa modu sadece https:// linklerle çalışır', 5000);
+    mode = 'embed'; box.dataset.live = '1'; conn.send({ t: 'embed', url, title });
+    set(h('p', { style: 'margin:0' }, h('span', { class: 'dot' }), 'TV\'de açıldı: ', h('b', {}, title)),
+      h('div', { class: 'infobox' }, 'Sayfadaki oynatıcıya TV\'nin faresi/kumandasıyla bas (başlat, tam ekran). Telefon bu modda uzaktan kumanda olamıyor.'),
+      h('div', { class: 'muted' }, 'TV\'de siyah/boş ekran kalırsa o site başka sitede açılmayı engelliyordur. Direkt video linki (.mp4/.m3u8) dene.'),
+      h('div', { class: 'stack' }, h('button', { class: 'btn ghost', onclick: () => { endShare(true); movies(); } }, '🎬 Başka film'), h('button', { class: 'btn bad', onclick: () => endShare(true) }, '⏹ Kapat')));
+  }
+  function sendUrl(title, url, kind = 'auto') {
+    const c = kind === 'video' ? { k: 'video', url } : kind === 'page' ? { k: 'embed', url } : classify(url);
+    if (c.k === 'embed') return sendEmbed(title, c.url);
+    url = c.url;
+    if (/^http:/i.test(url)) toast('Uyarı: http linkleri TV tarayıcısında engellenebilir');
+    mode = 'url'; box.dataset.live = '1';
+    conn.send({ t: 'play', url, title });
+    const bar = h('input', { type: 'range', min: 0, max: 1000, value: 0 }), time = h('div', { class: 'muted', style: 'text-align:center' }, '--:--:--');
+    const pp = h('button', { class: 'btn', style: 'font-size:22px' }, '⏸');
+    const vol = h('input', { type: 'range', min: 0, max: 100, value: 100 });
+    let dur = 0, paused = false, seeking = false;
+    const send = m => { try { conn.send(m); } catch {} };
+    bar.addEventListener('input', () => { seeking = true; });
+    bar.addEventListener('change', () => { send({ t: 'ctl', a: 'seek', v: (bar.value / 1000) * dur }); seeking = false; });
+    pp.onclick = () => send({ t: 'ctl', a: paused ? 'play' : 'pause' });
+    vol.oninput = () => send({ t: 'ctl', a: 'vol', v: vol.value / 100 });
+    ui = d => {
+      if (d.t === 'state') { paused = !d.p; pp.textContent = paused ? '▶' : '⏸'; dur = d.d; if (!seeking && dur) bar.value = (d.c / dur) * 1000; time.textContent = fmt(d.c) + ' / ' + fmt(dur); }
+      else if (d.t === 'err') toast(d.m, 5000);
+    };
+    set(h('p', { style: 'margin:0' }, h('span', { class: 'dot' }), 'TV\'de oynuyor: ', h('b', {}, title)), h('label', {}, 'İlerleme'), bar, time,
+      h('div', { class: 'row', style: 'margin-top:12px' }, h('button', { class: 'btn ghost', onclick: () => send({ t: 'ctl', a: 'skip', v: -10 }) }, '⏪ 10'), pp, h('button', { class: 'btn ghost', onclick: () => send({ t: 'ctl', a: 'skip', v: 10 }) }, '10 ⏩')),
+      h('label', {}, '🔊 Ses (TV)'), vol,
+      h('div', { class: 'stack' }, h('button', { class: 'btn ghost', onclick: () => { endShare(true); movies(); } }, '🎬 Başka film'), h('button', { class: 'btn bad', onclick: () => endShare(true) }, '⏹ Durdur')));
+  }
+  // Dosya modu: telefondaki videoyu oynatıp sadece o videoyu TV'ye yayınlar
+  async function sendFile(file) {
+    const v = h('video', { controls: true, playsinline: true, style: 'width:100%;border-radius:14px;background:#000;margin-top:10px' });
+    const cap = v.captureStream || v.mozCaptureStream;
+    if (!cap) return toast('Bu tarayıcı dosya yayınını desteklemiyor. Android Chrome kullan ya da link ile gönder.', 5000);
+    try {
+      v.src = URL.createObjectURL(file);
+      await new Promise((res, rej) => { v.onloadedmetadata = res; v.onerror = () => rej(new Error('Video açılamadı')); });
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      const dest = actx.createMediaStreamDestination();
+      actx.createMediaElementSource(v).connect(dest); // ses sadece TV'ye gider, telefon susar
+      v.addEventListener('play', () => actx && actx.resume());
+      stream = new MediaStream([...cap.call(v).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+    } catch (e) { return toast('Başlatılamadı: ' + e.message, 5000); }
+    localV = v; mode = 'file'; box.dataset.live = '1';
+    call = peer.call(rid, stream);
+    v.play().catch(() => {});
+    set(h('p', { style: 'margin:0' }, h('span', { class: 'dot' }), 'TV\'ye yayınlanıyor: ', h('b', {}, file.name)),
+      h('div', { class: 'muted' }, 'Oynat/duraklat/ileri sar için aşağıdaki oynatıcıyı kullan. Ses TV\'den gelir.'), v,
+      h('div', { class: 'stack' }, h('button', { class: 'btn bad', onclick: () => endShare(true) }, '⏹ Durdur')));
+  }
+  function endShare(notify) {
+    if (notify) { try { conn?.send({ t: 'bye' }); } catch {} }
+    try { stream?.getTracks().forEach(t => t.stop()); } catch {} stream = null;
+    try { call?.close(); } catch {} call = null;
+    try { if (localV) { localV.pause(); URL.revokeObjectURL(localV.src); localV.removeAttribute('src'); } } catch {} localV = null;
+    try { actx?.close(); } catch {} actx = null;
+    ui = null; mode = null; delete box.dataset.live; ready();
+  }
+  async function share(kind) {
+    try {
+      stream = kind === 'screen'
+        ? await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: true })
+        : await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    } catch (e) { return toast('Başlatılamadı: ' + (e.name === 'NotAllowedError' ? 'izin verilmedi' : e.message)); }
+    call = peer.call(rid, stream);
+    mode = 'screen';
+    stream.getVideoTracks()[0].addEventListener('ended', () => endShare(true));
+    box.dataset.live = '1';
+    set(h('p', { style: 'margin:0' }, h('span', { class: 'dot' }), 'Yansıtılıyor…'), h('div', { class: 'muted' }, 'Durdurmak için aşağıdaki butonu kullan.'),
+      h('div', { class: 'stack' }, h('button', { class: 'btn bad', onclick: () => endShare(true) }, '⏹ Yansıtmayı Durdur')));
+  }
+  function stopAll(notify) {
+    delete box.dataset.live;
+    if (notify) { try { conn?.send({ t: 'bye' }); } catch {} }
+    try { stream?.getTracks().forEach(t => t.stop()); } catch {} try { call?.close(); } catch {} stream = null;
+    set(h('p', {}, '👋 Yansıtma bitti.'), h('div', { class: 'stack' }, h('button', { class: 'btn', onclick: () => viewSend(rid) }, 'Yeniden bağlan'), back));
+  }
+  confirmStep();
+  mount(h('div', { class: 'center' }, h('div', { class: 'glass card' }, h('div', { class: 'logo' }, '📤'), h('h1', { style: 'text-align:center' }, 'TV\'ye Gönder'), box)));
+}
+
+/* =====================  IPTV  ===================== */
+function parseM3U(t) {
+  const out = []; let cur = null;
+  for (const raw of t.split(/\r?\n/)) {
+    const l = raw.trim(); if (!l) continue;
+    if (l.startsWith('#EXTINF')) {
+      const i = l.lastIndexOf('",'); const name = (i > -1 ? l.slice(i + 2) : l.slice(l.indexOf(',') + 1)).trim() || 'Kanal';
+      cur = { name, logo: (l.match(/tvg-logo="([^"]*)"/) || [])[1] || '', group: (l.match(/group-title="([^"]*)"/) || [])[1] || 'Diğer' };
+    } else if (!l.startsWith('#') && cur) { cur.url = l; out.push(cur); cur = null; }
+  }
+  return out;
+}
+function viewTV(user) {
+  let channels = [], filtered = [], cur = null, hls = null;
+  const favKey = 'fp_fav_' + user.username;
+  let favs = new Set(store.get(favKey, []));
+  const video = h('video', { controls: true, autoplay: true, playsinline: true });
+  const msg = h('div', { class: 'msg' }, 'Soldan bir kanal seç 📺');
+  const title = h('b', {}, 'Kanal seçilmedi');
+  const search = h('input', { placeholder: '🔍 Kanal ara…' });
+  const favOnly = h('input', { type: 'checkbox' });
+  const items = h('div', { class: 'items' });
+  const src = h('select', {}, Object.entries(PLAYLISTS).map(([k, v]) => h('option', { value: k }, v[0])));
+  const custom = h('input', { placeholder: 'M3U adresi (https://...)', style: 'display:none' });
+  const file = h('input', { type: 'file', accept: '.m3u,.m3u8,text/plain', style: 'display:none' });
+  const saved = store.get('fp_pl', { k: 'tr', url: '' }); src.value = saved.k; custom.value = saved.url || '';
+  custom.style.display = src.value === 'custom' ? '' : 'none';
+
+  function setMsg(t) { msg.textContent = t; msg.style.display = t ? '' : 'none'; }
+  function render() {
+    const q = search.value.trim().toLocaleLowerCase('tr');
+    filtered = channels.filter(c => (!favOnly.checked || favs.has(c.url)) && (!q || c.name.toLocaleLowerCase('tr').includes(q)));
+    items.replaceChildren(...filtered.slice(0, 500).map(c => h('div', { class: 'ch' + (cur && cur.url === c.url ? ' on' : ''), onclick: () => play(c) },
+      c.logo ? h('img', { src: c.logo, loading: 'lazy', referrerpolicy: 'no-referrer', onerror: e => e.target.replaceWith(h('div', { class: 'lg' }, '📺')) }) : h('div', { class: 'lg' }, '📺'),
+      h('span', {}, c.name),
+      h('button', { title: 'Favori', onclick: e => { e.stopPropagation(); favs.has(c.url) ? favs.delete(c.url) : favs.add(c.url); store.set(favKey, [...favs]); render(); } }, favs.has(c.url) ? '★' : '☆'))));
+    if (!filtered.length) items.append(h('p', { class: 'muted', style: 'padding:14px' }, channels.length ? 'Sonuç yok' : 'Liste boş'));
+  }
+  function play(c) {
+    cur = c; store.set('fp_lastch_' + user.username, c.url); title.textContent = c.name; setMsg('⏳ Yükleniyor…'); render();
+    if (hls) { hls.destroy(); hls = null; }
+    if (c.url.startsWith('http:') && location.protocol === 'https:') toast('Bu kanal http; tarayıcı engelleyebilir');
+    const direct = /\.(mp4|webm|mkv|mp3|aac)(\?|$)/i.test(c.url);
+    if (!direct && window.Hls && Hls.isSupported()) {
+      hls = new Hls({ lowLatencyMode: true });
+      hls.loadSource(c.url); hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+      hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) { setMsg('😕 Bu yayın açılmıyor (kapalı, bölge kilitli ya da http olabilir). Başka kanalı dene.'); hls.destroy(); hls = null; } });
+    } else { video.src = c.url; video.play().catch(() => {}); }
+  }
+  video.addEventListener('playing', () => setMsg(''));
+  video.addEventListener('error', () => { if (!hls) setMsg('😕 Yayın açılamadı. Başka kanalı dene.'); });
+  function step(d) { if (!filtered.length) return; const i = filtered.findIndex(c => cur && c.url === cur.url); play(filtered[(i + d + filtered.length) % filtered.length]); }
+  const keys = e => {
+    if (['INPUT', 'SELECT'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowUp') { e.preventDefault(); step(-1); } else if (e.key === 'ArrowDown') { e.preventDefault(); step(1); }
+    else if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : video.parentElement.requestFullscreen?.();
+    else if (e.key === 'm' || e.key === 'M') video.muted = !video.muted;
+  };
+  document.addEventListener('keydown', keys);
+  onLeave(() => { document.removeEventListener('keydown', keys); if (hls) hls.destroy(); video.removeAttribute('src'); });
+
+  async function load() {
+    const k = src.value; const url = k === 'custom' ? custom.value.trim() : PLAYLISTS[k][1];
+    store.set('fp_pl', { k, url: custom.value.trim() });
+    if (!url) { channels = []; render(); return; }
+    items.replaceChildren(h('p', { class: 'muted', style: 'padding:14px' }, 'Liste yükleniyor…'));
+    try {
+      const r = await fetch(url); if (!r.ok) throw 0;
+      channels = parseM3U(await r.text()); toast(channels.length + ' kanal yüklendi');
+    } catch { channels = []; toast('Liste yüklenemedi (adres/CORS/internet)'); }
+    render();
+    const last = store.get('fp_lastch_' + user.username); const lc = channels.find(c => c.url === last);
+    if (lc && !cur) { cur = lc; title.textContent = lc.name; render(); setMsg('▶ Devam etmek için kanala tıkla'); }
+  }
+  src.addEventListener('change', () => { custom.style.display = src.value === 'custom' ? '' : 'none'; file.style.display = src.value === 'custom' ? '' : 'none'; load(); });
+  custom.addEventListener('keydown', e => e.key === 'Enter' && load());
+  file.addEventListener('change', async () => { const f = file.files[0]; if (!f) return; channels = parseM3U(await f.text()); toast(channels.length + ' kanal yüklendi'); render(); });
+  search.addEventListener('input', render); favOnly.addEventListener('change', render);
+  if (src.value === 'custom') file.style.display = '';
+
+  mount(h('div', { class: 'tv' },
+    h('div', { class: 'left' },
+      h('div', { class: 'glass nowbar' },
+        h('button', { class: 'btn ghost sm', onclick: () => go('/') }, '← Geri'), title,
+        h('button', { class: 'btn ghost sm', title: 'Ekran içinde ekran', onclick: () => document.pictureInPictureElement ? document.exitPictureInPicture() : video.requestPictureInPicture?.().catch(() => toast('PiP desteklenmiyor')) }, '🗗 PiP'),
+        h('button', { class: 'btn ghost sm', onclick: () => document.fullscreenElement ? document.exitFullscreen() : video.parentElement.requestFullscreen?.() }, '⛶')),
+      h('div', { class: 'player' }, video, msg),
+      h('p', { class: 'muted', style: 'margin:0;text-align:center' }, 'Kısayollar: ↑ ↓ kanal değiştir · F tam ekran · M sessiz')),
+    h('div', { class: 'glass list' },
+      src, custom, file, h('div', { style: 'height:8px' }), search,
+      h('label', { class: 'check' }, favOnly, '★ Sadece favoriler'), items)));
+  load();
+}
+
+/* =====================  YÖNLENDİRİCİ  ===================== */
+function route() {
+  teardown.forEach(f => { try { f(); } catch {} }); teardown = [];
+  document.querySelectorAll('.stage,.ov').forEach(e => e.remove());
+  const [path, qs] = (location.hash.slice(1) || '/').split('?'); const q = new URLSearchParams(qs || '');
+  const user = getUser();
+  if (path === '/send') return viewSend(q.get('id') || '');
+  if (path === '/cast') return viewCast();
+  if (path === '/register') return viewRegister();
+  if (!user) return viewLogin();
+  if (path === '/tv') return viewTV(user);
+  return viewHome(user);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
