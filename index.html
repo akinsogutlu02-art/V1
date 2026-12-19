@@ -4,19 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<title>Akın Söğütlü</title>
+<title>AkınTv</title>
 <style>
 :root{--accent:#7c9cff;--accent2:#5eead4;--bad:#ff6b81;--ok:#4ade80;--txt:#f4f7ff;--mut:#b6c0d8;--glass:rgba(13,19,33,.5);--line:rgba(255,255,255,.18)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);background-size:300% 300%;animation:grad 24s ease infinite;overflow-x:hidden}
-@keyframes grad{50%{background-position:100% 50%}}
-#bg{position:fixed;inset:0;z-index:-1;background:#0b1220}
-#bg .layer{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 2.2s ease;transform:scale(1.05)}
-#bg .layer.show{opacity:1;animation:kb 40s ease-in-out infinite alternate}
-@keyframes kb{to{transform:scale(1.15) translate(-1.5%,-1%)}}
-#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15),rgba(0,0,0,.55))}
-.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+html{background:#0b1220}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:radial-gradient(ellipse at 50% 0%,#1d2f55 0%,#0f1a33 55%,#0b1220 100%);min-height:100vh;overflow-x:hidden}
+.glass{background:rgba(22,33,58,.88);border:1px solid var(--line);border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .card{width:100%;max-width:420px;padding:30px 26px}
 .card.wide{max-width:560px}
@@ -94,7 +89,6 @@ select option{color:#111}
 </style>
 </head>
 <body>
-<div id="bg"><div class="layer"></div><div class="layer"></div></div>
 <div id="app"></div>
 <div id="toast"></div>
 
@@ -104,9 +98,6 @@ select option{color:#111}
 <script>
 /* =====================  AYARLAR  ===================== */
 const CONFIG = {
-  // Arka plan manzaraları (Picsum fotoğraf ID'leri). Beğenmediğini silip yenisini ekleyebilirsin.
-  bgIds: [1015,1016,1018,1036,1039,1043,1044,1047,1053,1067,1074,1076,1079,10,11,15,28,29,37,42,57,62,70,103,110,116,118,128,142,152],
-  bgInterval: 45000,
   defaultPlaylist: 'https://iptv-org.github.io/iptv/countries/tr.m3u',
   weather: { lat: 41.01, lon: 28.98, city: 'İstanbul' }
 };
@@ -174,22 +165,6 @@ function detectDevice() {
 }
 const getDevName = () => store.get('fp_devname') || detectDevice().name;
 
-/* =====================  ARKA PLAN (otomatik manzara)  ===================== */
-const bg = { i: Math.floor(Math.random() * CONFIG.bgIds.length), front: 0, tries: 0 };
-function showBg(url) {
-  const L = [...document.querySelectorAll('#bg .layer')];
-  const next = L[bg.front ^ 1], cur = L[bg.front];
-  next.style.backgroundImage = `url(${url})`; next.classList.add('show'); cur.classList.remove('show'); bg.front ^= 1;
-}
-function nextBg() {
-  bg.i = (bg.i + 1) % CONFIG.bgIds.length;
-  const url = `https://picsum.photos/id/${CONFIG.bgIds[bg.i]}/1920/1080`;
-  const img = new Image();
-  img.onload = () => { bg.tries = 0; showBg(url); };
-  img.onerror = () => { if (++bg.tries < CONFIG.bgIds.length) nextBg(); };
-  img.src = url;
-}
-nextBg(); setInterval(nextBg, CONFIG.bgInterval);
 
 /* =====================  HESAP SİSTEMİ  ===================== */
 const USERS = 'fp_users', SESSION = 'fp_session';
@@ -241,7 +216,7 @@ function viewLogin() {
   }
   [uname, pw.input].forEach(i => i.addEventListener('keydown', e => e.key === 'Enter' && doLogin()));
   mount(h('div', { class: 'center' }, h('div', { class: 'glass card' },
-    h('div', { class: 'logo' }, '🏡'), h('h1', { style: 'text-align:center' }, 'Aile Portalı'),
+    h('div', { class: 'logo' }, '📺'), h('h1', { style: 'text-align:center' }, 'AkınTv'),
     h('p', { class: 'muted', style: 'text-align:center;margin:0 0 6px' }, 'Hoş geldin! Giriş yap veya hesap oluştur.'),
     h('label', {}, 'Kullanıcı adı'), uname, h('label', {}, 'Şifre'), pw.el,
     h('label', { class: 'check' }, rem, 'Beni hatırla (bu cihazda açık kalsın)'),
@@ -320,7 +295,6 @@ function viewHome(user) {
       tile('🖥️', 'TV Modu (QR)', 'QR göster, telefon bağlansın, film bu ekranda oynasın', () => go('/cast')),
       tile('📤', 'Film Gönder', 'Telefondan film seç, TV\'de oynat (kod ile bağlan)', () => go('/send')),
       tile('🏠', 'Aile Üyeleri', 'Bu cihazdaki hesaplar', () => familyModal(user)),
-      tile('🖼️', 'Arka Planı Değiştir', 'Sıradaki manzara', () => nextBg()),
       tile('⚙️', 'Ayarlar', 'Cihaz adı, şifre', () => settingsModal(user)))
   ));
 }
